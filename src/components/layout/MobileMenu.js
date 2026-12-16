@@ -37,9 +37,9 @@ export default function MobileMenu({ isOpen, onClose }) {
           exit={{ x: "100%" }}
           transition={{ type: "tween", duration: 0.4, ease: "easeInOut" }}
           id="mobile-nav-menu"
-          className="fixed inset-0 z-40 flex flex-col items-center justify-center bg-neon-black/95 backdrop-blur-lg"
+          className="fixed inset-0 z-40 flex flex-col items-center justify-center-safe overflow-y-auto bg-neon-black/95 px-6 pt-16 pb-8 backdrop-blur-lg"
         >
-          <nav className="flex flex-col items-center gap-10">
+          <nav className="flex flex-col items-center gap-7 text-center">
             {navLinks.map((link, i) => (
               <motion.div
                 key={link.href}
@@ -62,7 +62,7 @@ export default function MobileMenu({ isOpen, onClose }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5 }}
-            className="mt-16"
+            className="mt-10"
           >
             <SocialIcons size="lg" />
           </motion.div>

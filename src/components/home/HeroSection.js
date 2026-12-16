@@ -1,31 +1,43 @@
 "use client";
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import { motion } from "motion/react";
 import { images } from "@/lib/images";
 import GlowButton from "@/components/ui/GlowButton";
-import { useIsMobile } from "@/hooks/useIsMobile";
 import { useReducedMotionOrMobile } from "@/hooks/useReducedMotionOrMobile";
 
+const heroAlt = "Jade Massentoff in black with statement eyewear";
+const imageOptions = {
+  alt: heroAlt,
+  sizes: "100vw",
+  loading: "eager",
+  fetchPriority: "high",
+};
+
+const { props: mobileImage } = getImageProps({
+  ...images.redSunglasses,
+  ...imageOptions,
+});
+const { props: desktopImage } = getImageProps({
+  ...images.seatedGlasses,
+  ...imageOptions,
+});
+
 export default function HeroSection() {
-  const isMobile = useIsMobile();
   const reduceMotion = useReducedMotionOrMobile();
-  const heroImage = isMobile ? images.heroPortrait : images.urbanEdgy;
 
   return (
-    <section className="relative h-screen w-full overflow-hidden">
+    <section className="relative h-svh min-h-[24rem] w-full overflow-hidden">
       {/* Background Image */}
-      <Image
-        key={heroImage.src}
-        src={heroImage.src}
-        alt={heroImage.alt}
-        fill
-        priority
-        className={`${reduceMotion ? "" : "animate-hero-image-pulse"} object-cover ${
-          isMobile ? "object-top" : "object-[center_20%]"
-        }`}
-        sizes="100vw"
-        quality={isMobile ? 62 : 72}
-      />
+      <picture>
+        <source media="(min-width: 768px)" srcSet={desktopImage.srcSet} sizes={desktopImage.sizes} />
+        <img
+          {...mobileImage}
+          alt={heroAlt}
+          className={`absolute inset-0 h-full w-full object-cover object-[64%_top] md:object-[center_15%] ${
+            reduceMotion ? "" : "animate-hero-image-pulse"
+          }`}
+        />
+      </picture>
 
       {/* Gradient Overlays */}
       <div className="absolute inset-0 bg-gradient-to-t from-neon-black via-neon-black/50 to-neon-black/20" />
@@ -56,19 +68,23 @@ export default function HeroSection() {
           transition={{ duration: 0.8, delay: 0.8 }}
           className="mt-4 font-body text-base uppercase tracking-[0.3em] text-pearl-dim sm:text-lg"
         >
-          Creative R&B
+          Theatrical R&B
         </motion.p>
+
+        <p className="mt-4 font-body text-sm font-semibold tracking-widest text-pearl">
+          New EP Coming Soon
+        </p>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1.2 }}
-          className="mt-8 flex gap-4"
+          className="mt-7 flex flex-wrap justify-center gap-3 sm:gap-4"
         >
-          <GlowButton href="#music" variant="primary">
+          <GlowButton href="#music" variant="primary" className="max-sm:px-4">
             Listen Now
           </GlowButton>
-          <GlowButton href="#videos" variant="outline">
+          <GlowButton href="#videos" variant="outline" className="max-sm:px-4">
             Watch Videos
           </GlowButton>
         </motion.div>

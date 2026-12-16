@@ -28,5 +28,15 @@ export const navLinks = [
   { label: "Home", href: "/" },
   { label: "Tour", href: "/tour" },
   { label: "Merch", href: "/merch" },
+  { label: "Invest in the Journey", href: "/invest-in-the-journey" },
   { label: "Contact", href: "/contact" },
+];
+
+export const supportLinks = [
+  { label: "Venmo", href: "https://venmo.com/u/massentoff" },
+  { label: "Cash App", href: "https://cash.app/$madamegodd" },
+  {
+    label: "Amazon Wishlist",
+    href: "https://www.amazon.com/hz/wishlist/ls/2WU8YGSGR92K9?ref_=wl_share",
+  },
 ];

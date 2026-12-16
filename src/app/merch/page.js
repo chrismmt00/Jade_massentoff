@@ -10,11 +10,11 @@ export default function MerchPage() {
     <section className="relative flex min-h-screen items-center justify-center overflow-hidden px-6">
       {/* Background Image */}
       <Image
-        src={images.yellowCar.src}
-        alt={images.yellowCar.alt}
+        src={images.leatherStudio.src}
+        alt={images.leatherStudio.alt}
         fill
         priority
-        className="object-cover object-[center_30%]"
+        className="object-cover object-[center_15%]"
         sizes="100vw"
         quality={80}
       />

@@ -6,34 +6,19 @@ import { images } from "@/lib/images";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 
 const galleryItems = [
-  {
-    image: images.neonCouch,
-    span: "col-span-6 row-span-2 md:col-span-5",
-  },
-  {
-    image: images.darkAngel,
-    span: "col-span-6 md:col-span-4",
-  },
-  {
-    image: images.goldArches,
-    span: "col-span-6 md:col-span-3",
-  },
-  {
-    image: images.urbanEdgy,
-    span: "col-span-6 md:col-span-4",
-  },
-  {
-    image: images.artBW,
-    span: "col-span-6 row-span-2 md:col-span-3",
-  },
-  {
-    image: images.yellowCar,
-    span: "col-span-6 md:col-span-5",
-  },
-  {
-    image: images.neonClose,
-    span: "col-span-6 md:col-span-4",
-  },
+  { image: images.redSunglasses, span: "md:col-span-5 md:row-span-2", crop: "object-[60%_24%]" },
+  { image: images.cityAlley, span: "md:col-span-4", crop: "object-[center_22%]" },
+  { image: images.redMask, span: "md:col-span-3", crop: "object-[center_34%]" },
+  { image: images.seatedGlasses, span: "md:col-span-4", crop: "object-top" },
+  { image: images.darkAngel, span: "md:col-span-3", crop: "object-[center_28%]" },
+  { image: images.rainAndSword, span: "md:col-span-4", crop: "object-[center_18%]" },
+  { image: images.leatherStudio, span: "md:col-span-4", crop: "object-[center_15%]" },
+  { image: images.burgundyStudio, span: "md:col-span-4", crop: "object-[center_35%]" },
+  { image: images.goldArches, span: "md:col-span-4", crop: "object-[center_28%]" },
+  { image: images.mirrorPortrait, span: "md:col-span-4", crop: "object-[center_28%]" },
+  { image: images.artBW, span: "md:col-span-4", crop: "object-center" },
+  { image: images.urbanEdgy, span: "md:col-span-6", crop: "object-[center_32%]" },
+  { image: images.neonClose, span: "md:col-span-6", crop: "object-[center_38%]" },
 ];
 
 export default function GallerySection() {
@@ -117,7 +102,7 @@ export default function GallerySection() {
           </ScrollReveal>
 
           {/* Masonry Grid */}
-          <div className="grid auto-rows-[250px] grid-cols-6 gap-2 md:auto-rows-[300px] md:grid-cols-12 md:gap-3">
+          <div className="grid grid-cols-1 gap-3 md:auto-rows-[300px] md:grid-cols-12">
             {galleryItems.map((item, i) => (
               <motion.button
                 key={item.image.src}
@@ -128,14 +113,14 @@ export default function GallerySection() {
                 transition={{ duration: 0.6, delay: i * 0.08 }}
                 onClick={() => openGallery(i)}
                 aria-label={`Open photo ${i + 1} of ${galleryItems.length}`}
-                className={`group relative overflow-hidden rounded-lg text-left outline-none focus-visible:ring-2 focus-visible:ring-neon-magenta ${item.span}`}
+                className={`group relative aspect-[4/5] overflow-hidden rounded-lg text-left outline-none focus-visible:ring-2 focus-visible:ring-neon-magenta md:aspect-auto ${item.span}`}
               >
                 <Image
                   src={item.image.src}
                   alt={item.image.alt}
                   fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  sizes="(max-width: 768px) 50vw, 33vw"
+                  className={`object-cover transition-transform duration-700 group-hover:scale-105 ${item.crop}`}
+                  sizes="(max-width: 767px) calc(100vw - 3rem), (max-width: 1280px) 50vw, 640px"
                 />
                 {/* Hover overlay */}
                 <div className="absolute inset-0 bg-neon-magenta/0 transition-all duration-500 group-hover:bg-neon-magenta/10" />

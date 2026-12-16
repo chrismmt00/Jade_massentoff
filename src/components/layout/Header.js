@@ -29,12 +29,12 @@ export default function Header() {
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden items-center gap-8 md:flex">
+          <div className="hidden items-center gap-5 md:flex lg:gap-8">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="group relative font-body text-xs font-semibold uppercase tracking-[0.2em] text-pearl-dim transition-colors duration-300 hover:text-pearl"
+                className="group relative font-body text-xs font-semibold whitespace-nowrap uppercase tracking-[0.2em] text-pearl-dim transition-colors duration-300 hover:text-pearl"
               >
                 {link.label}
                 <span className="absolute -bottom-1 left-0 h-px w-0 bg-neon-magenta transition-all duration-300 group-hover:w-full" />

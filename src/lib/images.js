@@ -1,21 +1,57 @@
 export const images = {
-  heroPortrait: {
-    src: "/images/IMG_7045.webp",
-    alt: "Jade Massentoff - dramatic portrait with red background and gold chains",
-    width: 1080,
-    height: 1080,
+  seatedGlasses: {
+    src: "/images/jade-seated-glasses.jpg",
+    alt: "Jade Massentoff seated in black with glasses and a studded glove",
+    width: 2560,
+    height: 2047,
+  },
+  redSunglasses: {
+    src: "/images/jade-red-sunglasses.jpg",
+    alt: "Jade Massentoff in red sunglasses beside a sofa",
+    width: 1706,
+    height: 2560,
+  },
+  leatherStudio: {
+    src: "/images/jade-leather-studio.jpg",
+    alt: "Jade Massentoff in black leather and sunglasses against a pale backdrop",
+    width: 2560,
+    height: 2560,
+  },
+  rainAndSword: {
+    src: "/images/jade-rain-and-sword.jpg",
+    alt: "Jade Massentoff holding a gold-hilted sword in the rain",
+    width: 2047,
+    height: 2560,
+  },
+  redMask: {
+    src: "/images/jade-red-mask.jpg",
+    alt: "Close-up of Jade Massentoff in a red and black spiked mask",
+    width: 1706,
+    height: 2560,
+  },
+  mirrorPortrait: {
+    src: "/images/jade-mirror-portrait.jpg",
+    alt: "Black-and-white mirror portrait of Jade Massentoff on a lounge bench",
+    width: 2159,
+    height: 2560,
+  },
+  cityAlley: {
+    src: "/images/jade-city-alley.jpg",
+    alt: "Jade Massentoff posing in a city alley beside a masked figure",
+    width: 2560,
+    height: 1708,
+  },
+  burgundyStudio: {
+    src: "/images/jade-burgundy-studio.jpg",
+    alt: "Jade Massentoff in a wide-brimmed hat with playing cards on a burgundy set",
+    width: 1365,
+    height: 1820,
   },
   darkAngel: {
     src: "/images/DSC00055_2200.webp",
     alt: "Jade Massentoff - dark angel wings editorial shoot",
     width: 2200,
     height: 1939,
-  },
-  neonCouch: {
-    src: "/images/resized-image.webp",
-    alt: "Jade Massentoff - neon purple studio shoot",
-    width: 1000,
-    height: 1500,
   },
   neonStudio: {
     src: "/images/resized-image (1).webp",
@@ -44,12 +80,6 @@ export const images = {
   bwLounge: {
     src: "/images/resized-image (4).webp",
     alt: "Jade Massentoff - black and white lounge portrait",
-    width: 1000,
-    height: 1500,
-  },
-  yellowCar: {
-    src: "/images/resized-image (5).webp",
-    alt: "Jade Massentoff - yellow wig car photoshoot",
     width: 1000,
     height: 1500,
   },

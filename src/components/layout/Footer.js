@@ -17,7 +17,7 @@ export default function Footer() {
               Jade Massentoff
             </p>
             <p className="mt-2 font-body text-sm tracking-wide text-pearl-dim">
-              Creative R&B
+              Theatrical R&B
             </p>
           </div>
 
@@ -35,12 +35,12 @@ export default function Footer() {
               Connect
             </h3>
             <SocialIcons size="md" />
-            <div className="mt-6 flex gap-6">
+            <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="font-body text-xs uppercase tracking-widest text-pearl-dim transition-colors duration-300 hover:text-neon-magenta"
+                  className="font-body text-xs whitespace-nowrap uppercase tracking-widest text-pearl-dim transition-colors duration-300 hover:text-neon-magenta"
                 >
                   {link.label}
                 </Link>
