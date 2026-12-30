@@ -10,12 +10,12 @@ const icons = [
 const sizes = {
   sm: "text-lg",
   md: "text-xl",
-  lg: "text-2xl",
+  lg: "text-3xl",
 };
 
 export default function SocialIcons({ size = "sm" }) {
   return (
-    <div className="flex items-center gap-4">
+    <div className="-mx-2.5 flex items-center">
       {icons.map(({ icon: Icon, href, label }) => (
         <a
           key={label}
@@ -23,7 +23,7 @@ export default function SocialIcons({ size = "sm" }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={label}
-          className={`${sizes[size]} text-pearl-dim transition-colors duration-300 hover:text-neon-cyan`}
+          className={`${sizes[size]} flex min-h-11 min-w-10 items-center justify-center px-2.5 text-chrome transition duration-300 hover:-translate-y-0.5 hover:text-ember`}
         >
           <Icon />
         </a>

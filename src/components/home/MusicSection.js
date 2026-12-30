@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import SectionTitle from "@/components/ui/SectionTitle";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import StreamingLinks from "@/components/ui/StreamingLinks";
 import { useIsMobile } from "@/hooks/useIsMobile";
@@ -39,68 +40,47 @@ export default function MusicSection() {
     <section
       id="music"
       ref={sectionRef}
-      className="relative overflow-hidden px-6 py-24 md:py-32"
+      data-creature="0.93 0.3 0.3 0.45"
+      data-creature-sm="0.92 0.2 0.6 0.35"
+      className="relative z-10 px-6 py-28 md:px-[6vw] md:py-40"
     >
-      {/* Subtle radial glow */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(255,45,149,0.06)_0%,_transparent_70%)]" />
+      <SectionTitle eyebrow="Latest Releases">Music</SectionTitle>
 
-      <div className="relative mx-auto max-w-4xl">
+      <div className="mt-14 grid gap-14 lg:grid-cols-[1.45fr_1fr] lg:gap-[6vw]">
         <ScrollReveal>
-          <p className="mb-2 text-center font-body text-xs font-semibold uppercase tracking-widest text-neon-magenta">
-            Latest Releases
-          </p>
-          <h2 className="mb-12 text-center font-display text-4xl text-pearl neon-glow-magenta md:text-6xl">
-            Music
-          </h2>
-        </ScrollReveal>
-
-        {/* Spotify Embed */}
-        <ScrollReveal delay={0.1}>
-          <div className="glass-card mx-auto max-w-2xl overflow-hidden rounded-2xl p-4">
+          <div className="frame">
             {shouldLoadEmbed ? (
               <iframe
                 src={SPOTIFY_EMBED_URL}
                 width="100%"
                 height="352"
-                frameBorder="0"
                 allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
                 loading="lazy"
-                className="rounded-xl"
+                className="block bg-pit"
                 title="Spotify - Jade Massentoff"
               />
             ) : (
-              <div className="flex h-[352px] flex-col items-center justify-center rounded-xl border border-white/10 bg-neon-deep/80 px-6 text-center">
-                <p className="font-body text-xs font-semibold uppercase tracking-widest text-pearl-dim">
-                  Spotify Player
-                </p>
+              <div className="flex h-[352px] flex-col items-center justify-center bg-pit px-6 text-center">
+                <p className="label text-chrome">Spotify Player</p>
                 {isMobile ? (
                   <button
                     type="button"
                     onClick={() => setMobileRequested(true)}
-                    className="mt-6 inline-flex items-center justify-center rounded-full border border-neon-magenta bg-neon-magenta/20 px-6 py-2.5 font-body text-xs font-semibold uppercase tracking-widest text-pearl transition-colors duration-300 hover:bg-neon-magenta/35"
+                    className="blade blade-primary mt-6"
                   >
                     Tap to Load Spotify
                   </button>
                 ) : (
-                  <p className="mt-4 font-body text-sm text-pearl-dim">
-                    Loading player...
-                  </p>
+                  <p className="mt-4 text-ash">Loading player...</p>
                 )}
               </div>
             )}
           </div>
         </ScrollReveal>
 
-        {/* Streaming Platform Links */}
-        <ScrollReveal delay={0.2}>
-          <div className="mt-10 text-center">
-            <p className="mb-4 font-body text-xs font-semibold uppercase tracking-widest text-pearl-dim">
-              Also Available On
-            </p>
-            <div className="flex justify-center">
-              <StreamingLinks variant="large" />
-            </div>
-          </div>
+        <ScrollReveal delay={0.15}>
+          <p className="label text-ember">Also Available On</p>
+          <StreamingLinks variant="list" />
         </ScrollReveal>
       </div>
     </section>

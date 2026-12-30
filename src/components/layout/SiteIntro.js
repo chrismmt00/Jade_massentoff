@@ -1,29 +1,37 @@
 "use client";
 import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { useAudio } from "./AudioProvider";
-import { useReducedMotionOrMobile } from "@/hooks/useReducedMotionOrMobile";
 
 const STORAGE_KEY = "site-entered";
 
+// The creature's canvas sits between the two layers here: in front of the black,
+// behind the name. See .creature in globals.css.
 export default function SiteIntro() {
   const [show, setShow] = useState(null);
-  const { play } = useAudio();
-  const reduceMotion = useReducedMotionOrMobile();
 
   useEffect(() => {
     const frameId = window.requestAnimationFrame(() => {
+      let hasEntered = false;
       try {
-        const hasEntered = window.sessionStorage.getItem(STORAGE_KEY) === "true";
-        setShow(!hasEntered);
+        hasEntered = window.sessionStorage.getItem(STORAGE_KEY) === "true";
       } catch {
         // Some mobile/private contexts can block storage access.
-        setShow(true);
       }
+      if (!hasEntered) document.documentElement.dataset.intro = "open";
+      setShow(!hasEntered);
     });
 
     return () => window.cancelAnimationFrame(frameId);
   }, []);
+
+  useEffect(() => {
+    if (show !== null) document.documentElement.classList.remove("intro-pending");
+    if (!show) return;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [show]);
 
   function handleEnter() {
     try {
@@ -31,50 +39,51 @@ export default function SiteIntro() {
     } catch {
       // Ignore storage write failures and continue the entry flow.
     }
-    play();
+    document.documentElement.dataset.intro = "leaving";
     setShow(false);
   }
 
-  if (show === null) {
-    return null;
-  }
-
   return (
-    <AnimatePresence>
+    <AnimatePresence onExitComplete={() => delete document.documentElement.dataset.intro}>
       {show && (
         <motion.div
-          initial={{ opacity: 1 }}
+          key="veil"
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.8, ease: "easeInOut" }}
-          className="fixed inset-0 z-[60] flex flex-col items-center justify-center bg-neon-black"
+          transition={{ duration: 1.1, ease: "easeInOut" }}
+          className="fixed inset-0 z-[60] bg-void"
         >
-          {/* Subtle background glow */}
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(255,45,45,0.06)_0%,_transparent_60%)]" />
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.2 }}
-            className="relative text-center"
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,rgba(120,120,130,0.16),transparent_60%)]" />
+        </motion.div>
+      )}
+      {show && (
+        <motion.div
+          key="words"
+          exit={{ opacity: 0, y: 24 }}
+          transition={{ duration: 0.5 }}
+          className="fixed inset-0 z-[62] flex overflow-hidden flex-col items-center justify-end bg-linear-to-t from-void via-void/55 via-35% to-transparent to-60% px-6 pb-[max(2.5rem,7svh)] text-center"
+        >
+          <motion.h1
+            initial={{ opacity: 0, letterSpacing: "0.3em" }}
+            animate={{ opacity: 1, letterSpacing: "0.05em" }}
+            transition={{ duration: 1.8, delay: 0.3, ease: [0.2, 0.8, 0.2, 1] }}
+            className="metal-text font-engraved text-[clamp(1.5rem,7.9vw,6.5rem)] whitespace-nowrap leading-[1.05] font-medium uppercase"
           >
-            <h1
-              className={`font-display text-5xl text-pearl sm:text-7xl md:text-8xl ${
-                reduceMotion ? "" : "animate-neon-pulse"
-              }`}
-            >
-              Jade Massentoff
-            </h1>
-            <p className="mt-4 font-body text-base uppercase tracking-[0.3em] text-pearl-dim sm:text-lg">
-              Theatrical R&B
-            </p>
-          </motion.div>
-
-          <motion.button
+            Jade Massentoff
+          </motion.h1>
+          <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 1 }}
+            transition={{ duration: 1, delay: 0.9 }}
+            className="label mt-3 text-chrome sm:text-base"
+          >
+            Theatrical R&B
+          </motion.p>
+          <motion.button
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 1.3 }}
             onClick={handleEnter}
-            className="relative mt-12 inline-flex items-center justify-center rounded-full border border-neon-magenta bg-neon-magenta/20 px-10 py-4 font-body text-sm font-semibold uppercase tracking-widest text-pearl transition-all duration-300 hover:scale-105 hover:bg-neon-magenta/40 neon-box-magenta"
+            className="blade blade-primary mt-7 min-w-44"
           >
             Enter
           </motion.button>

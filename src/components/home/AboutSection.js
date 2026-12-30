@@ -1,74 +1,79 @@
 "use client";
+import { useRef } from "react";
 import Image from "next/image";
+import { motion, useMotionTemplate, useScroll, useTransform } from "motion/react";
+import { FaArrowRight } from "react-icons/fa6";
 import { images } from "@/lib/images";
 import { socialLinks } from "@/lib/links";
-import ScrollReveal from "@/components/ui/ScrollReveal";
+import SectionTitle from "@/components/ui/SectionTitle";
+
+const story = [
+  "Jade Massentoff is a multidimensional recording artist, songwriter, and creative visionary whose artistry transforms every version of herself into art.",
+  "Rooted in Theatrical R&B, her sound and visual identity exist in the space between softness and power, beauty and danger, vulnerability and confidence, the ethereal and the dark. Rather than confining herself to one identity, one sound, or one artistic expression, Jade embraces the freedom of contradiction.",
+  "Her music reflects that same fluidity. Soulful vocals evolve into unexpected textures, emotions shift from tenderness to intensity, and genres become colors rather than boundaries. Blending elements of R&B, hip-hop, fantasy, and theatrical storytelling, she creates immersive sonic worlds that invite listeners beyond the expected.",
+  "Beyond music, Jade explores her creativity through movement, visual art, fashion, and performance. Each medium offers another dimension of her expression, allowing her to blur the lines between artist, character, and storyteller.",
+  "At the heart of her work is a belief that authenticity doesn’t require choosing just one version of yourself. You can be many things, embody opposing energies, and still be entirely yourself.",
+  "Jade Massentoff is a human contradiction—and she turns that contradiction into art.",
+];
+
+// Each paragraph lights from top to bottom as it rises up the screen.
+function LitParagraph({ children }) {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.92", "end 0.6"] });
+  const lit = useTransform(scrollYProgress, [0, 1], [0, 130]);
+  const backgroundImage = useMotionTemplate`linear-gradient(180deg, #ece8df ${lit}%, #77736d calc(${lit}% + 30%))`;
+
+  return (
+    <motion.p ref={ref} style={{ backgroundImage }} className="bg-clip-text text-transparent">
+      {children}
+    </motion.p>
+  );
+}
 
 export default function AboutSection() {
+  const sectionRef = useRef(null);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "end start"] });
+  const drift = useTransform(scrollYProgress, [0, 1], ["-7%", "7%"]);
+
   return (
-    <section className="relative overflow-hidden px-6 py-24 md:py-32">
-      {/* Subtle background glow */}
-      <div className="pointer-events-none absolute right-0 top-0 h-96 w-96 bg-[radial-gradient(ellipse_at_center,_rgba(155,93,229,0.08)_0%,_transparent_70%)]" />
+    <section
+      ref={sectionRef}
+      data-creature="0.98 0.75 0.3 0.12"
+      data-creature-sm="0.9 0.8 0.6 0.12"
+      className="relative z-10 overflow-x-clip py-28 md:py-44"
+    >
+      <div className="-mb-16 md:absolute md:inset-y-0 md:right-0 md:mb-0 md:w-[68%]">
+        <div className="relative aspect-[5/4] overflow-hidden mask-b-from-70% mask-b-to-100% md:sticky md:top-0 md:aspect-auto md:h-svh md:mask-t-from-80% md:mask-t-to-100% md:mask-l-from-75% md:mask-l-to-100%">
+          <motion.div style={{ y: drift }} className="absolute inset-[-8%]">
+            <Image
+              src={images.moodyBW.src}
+              alt={images.moodyBW.alt}
+              fill
+              className="object-cover object-[62%_center] md:object-[74%_center]"
+              sizes="(max-width: 768px) 180vw, 100vw"
+            />
+          </motion.div>
+        </div>
+      </div>
 
-      <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 md:grid-cols-2 md:gap-16">
-        {/* Photo */}
-        <ScrollReveal direction="left">
-          <div className="relative">
-            <div className="relative aspect-[3/2] overflow-hidden rounded-lg md:aspect-[4/5]">
-              <Image
-                src={images.moodyBW.src}
-                alt={images.moodyBW.alt}
-                fill
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
-            </div>
-            {/* Neon accent border */}
-            <div className="absolute -bottom-2 -left-2 h-full w-full rounded-lg border border-neon-magenta/20" />
-          </div>
-        </ScrollReveal>
-
-        {/* Text */}
-        <ScrollReveal direction="right">
-          <p className="mb-2 font-body text-xs font-semibold uppercase tracking-widest text-neon-magenta">
-            About
-          </p>
-          <h2 className="mb-6 font-display text-4xl text-pearl md:text-5xl">
-            Jade Massentoff
-          </h2>
-          <div className="space-y-4 font-body text-base leading-relaxed text-pearl-dim md:text-lg">
-            <p>
-              Jade Massentoff is a multi-dimensional artist and entrepreneur known for her commanding presence and emotionally resonant sound. Blending elegance with edge, she creates music rooted in resilience, reinvention, and radical self-acceptance.
-            </p>
-            <p>
-              Her journey began with a deep love for music and dance for many years but after experiencing the devastating loss of her brother, Jade temporarily stepped away from her creative path while navigating anxiety and depression. However, through discipline, self-reflection, and an unwavering commitment to growth, she returned stronger by building a career defined by authenticity and fearless expression.
-            </p>
-            <p>
-              Today, she is a Recording Artist, business owner, and performance artist whose work carries both vulnerability and quiet authority. Often called “The Jade of All Trades,” she embodies artistry without limits, constantly proving that reinvention is its own form of power.
-            </p>
-          </div>
-          <a
-            href={socialLinks.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center gap-2 font-body text-sm font-semibold uppercase tracking-widest text-pearl transition-colors duration-300 hover:text-neon-cyan"
-          >
-            Follow the Journey
-            <svg
-              className="h-4 w-4"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={2}
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M17 8l4 4m0 0l-4 4m4-4H3"
-              />
-            </svg>
-          </a>
-        </ScrollReveal>
+      <div className="relative px-6 md:w-[50%] md:pl-[6vw]">
+        <SectionTitle eyebrow="About" size="text-[clamp(3.4rem,7.6vw,7.5rem)]">
+          Jade Massentoff
+        </SectionTitle>
+        <div className="mt-10 max-w-3xl space-y-6 text-lg leading-relaxed sm:text-xl md:text-[1.375rem]">
+          {story.map((text) => (
+            <LitParagraph key={text}>{text}</LitParagraph>
+          ))}
+        </div>
+        <a
+          href={socialLinks.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="row-link mt-8 w-fit"
+        >
+          Follow the Journey
+          <FaArrowRight />
+        </a>
       </div>
     </section>
   );

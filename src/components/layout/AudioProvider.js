@@ -47,6 +47,11 @@ export function AudioProvider({ children }) {
     }
   }, [isPlaying, play, pause]);
 
+  // The creature's pulse quickens while music plays.
+  useEffect(() => {
+    document.documentElement.dataset.playing = String(isPlaying);
+  }, [isPlaying]);
+
   useEffect(() => {
     return () => {
       const audio = audioRef.current;

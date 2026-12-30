@@ -3,27 +3,28 @@ import { SiApplemusic, SiTidal } from "react-icons/si";
 import { socialLinks } from "@/lib/links";
 
 const platforms = [
-  { icon: FaSpotify, href: socialLinks.spotify, label: "Spotify", color: "hover:text-[#1DB954] hover:border-[#1DB954]" },
-  { icon: SiApplemusic, href: socialLinks.appleMusic, label: "Apple Music", color: "hover:text-[#FA57C1] hover:border-[#FA57C1]" },
-  { icon: SiTidal, href: socialLinks.tidal, label: "Tidal", color: "hover:text-neon-cyan hover:border-neon-cyan" },
-  { icon: FaYoutube, href: socialLinks.youtube, label: "YouTube", color: "hover:text-neon-red hover:border-neon-red" },
-  { icon: FaAmazon, href: socialLinks.amazonShop, label: "Amazon", color: "hover:text-neon-gold hover:border-neon-gold" },
+  { icon: FaSpotify, href: socialLinks.spotify, label: "Spotify" },
+  { icon: SiApplemusic, href: socialLinks.appleMusic, label: "Apple Music" },
+  { icon: SiTidal, href: socialLinks.tidal, label: "Tidal" },
+  { icon: FaYoutube, href: socialLinks.youtube, label: "YouTube" },
+  { icon: FaAmazon, href: socialLinks.amazonShop, label: "Amazon" },
 ];
 
+// "list" is a stack of rows, "row" sits side by side, "compact" is for the footer.
 export default function StreamingLinks({ variant = "compact" }) {
-  if (variant === "large") {
+  if (variant === "compact") {
     return (
-      <div className="flex flex-wrap items-center justify-center gap-4">
-        {platforms.map(({ icon: Icon, href, label, color }) => (
+      <div className="flex flex-wrap gap-x-6">
+        {platforms.map(({ icon: Icon, href, label }) => (
           <a
             key={label}
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className={`glass-card flex items-center gap-3 rounded-full px-6 py-3 font-body text-sm font-medium text-pearl-dim transition-all duration-300 ${color}`}
+            className="flex min-h-11 items-center gap-2 text-chrome transition-colors duration-300 hover:text-ember"
           >
-            <Icon className="text-lg" />
-            {label}
+            <Icon className="text-base" />
+            <span>{label}</span>
           </a>
         ))}
       </div>
@@ -31,17 +32,11 @@ export default function StreamingLinks({ variant = "compact" }) {
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      {platforms.map(({ icon: Icon, href, label, color }) => (
-        <a
-          key={label}
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`flex items-center gap-2 text-sm text-pearl-dim transition-colors duration-300 ${color}`}
-        >
-          <Icon className="text-base" />
-          <span className="font-body">{label}</span>
+    <div className={variant === "row" ? "grid text-left sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-5" : ""}>
+      {platforms.map(({ icon: Icon, href, label }) => (
+        <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="row-link">
+          <Icon />
+          {label}
         </a>
       ))}
     </div>

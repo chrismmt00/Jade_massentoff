@@ -19,7 +19,7 @@ export default function YouTubeEmbed({ videoId, title }) {
 
   if (isLoaded) {
     return (
-      <div className="aspect-video w-full overflow-hidden rounded-lg">
+      <div className="frame aspect-video w-full">
         <iframe
           src={`https://www.youtube.com/embed/${videoId}?autoplay=1`}
           title={title}
@@ -34,40 +34,35 @@ export default function YouTubeEmbed({ videoId, title }) {
   return (
     <button
       onClick={() => setIsLoaded(true)}
-      className="group relative aspect-video w-full overflow-hidden rounded-lg"
+      className="group frame block aspect-video w-full cursor-pointer text-left"
     >
-      {thumbnailUnavailable ? (
-        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-neon-deep to-neon-black px-4 text-center">
-          <p className="font-body text-sm font-medium text-pearl">{title}</p>
-        </div>
-      ) : (
-        <Image
-          src={thumbnailSrc}
-          alt={title}
-          fill
-          onError={handleThumbnailError}
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
-          sizes="(max-width: 768px) 100vw, 33vw"
-        />
-      )}
-      <div className="absolute inset-0 bg-neon-black/40 transition-colors duration-300 group-hover:bg-neon-black/20" />
+      <span className="absolute inset-px overflow-hidden bg-pit">
+        {!thumbnailUnavailable && (
+          <Image
+            src={thumbnailSrc}
+            alt={title}
+            fill
+            onError={handleThumbnailError}
+            className="object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.04]"
+            sizes="(max-width: 768px) 100vw, 66vw"
+          />
+        )}
+        <span className="absolute inset-0 bg-linear-to-t from-void/95 via-void/25 to-void/20 transition-opacity duration-700 group-hover:opacity-70" />
+      </span>
 
-      {/* Play button */}
-      <div className="absolute inset-0 flex items-center justify-center">
-        <div className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-neon-magenta neon-box-magenta transition-transform duration-300 group-hover:scale-110">
-          <svg
-            className="ml-1 h-6 w-6 text-pearl"
-            fill="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path d="M8 5v14l11-7z" />
-          </svg>
-        </div>
-      </div>
-
-      <p className="absolute bottom-3 left-3 font-body text-sm font-medium text-pearl">
-        {title}
-      </p>
+      <span className="absolute inset-x-0 bottom-0 z-[3] flex items-end justify-between gap-4 p-4 md:p-7">
+        <span className="font-engraved text-[clamp(1.35rem,3.2vw,2.75rem)] leading-tight text-bone uppercase">
+          {title}
+        </span>
+        <svg
+          viewBox="0 0 48 48"
+          className="h-12 w-12 flex-none transition-transform duration-500 group-hover:scale-115 md:h-20 md:w-20"
+          aria-hidden="true"
+        >
+          <circle cx="24" cy="24" r="22" className="fill-blood" />
+          <path d="M19 14.5v19l15-9.5z" className="fill-bone" />
+        </svg>
+      </span>
     </button>
   );
 }

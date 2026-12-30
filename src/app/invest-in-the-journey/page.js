@@ -1,5 +1,6 @@
 import Image from "next/image";
-import GlowButton from "@/components/ui/GlowButton";
+import SectionTitle from "@/components/ui/SectionTitle";
+import ScrollReveal from "@/components/ui/ScrollReveal";
 import { images } from "@/lib/images";
 import { supportLinks } from "@/lib/links";
 
@@ -12,32 +13,50 @@ export default function InvestInTheJourneyPage() {
   const portrait = images.burgundyStudio;
 
   return (
-    <main className="relative overflow-hidden px-6 pt-28 pb-8 md:pt-36 md:pb-16">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(255,45,45,0.13),_transparent_65%)]" />
-      <div className="relative mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-2 md:gap-14">
-        <div className="text-center md:text-left">
-          <h1 className="font-display text-5xl leading-[1.05] text-pearl neon-glow-magenta sm:text-6xl lg:text-7xl">
-            Invest in the Journey
-          </h1>
-          <p className="mt-5 font-body text-base leading-relaxed text-pearl-dim">
-            Support Jade Massentoff’s music and creative work.
-          </p>
-          <ul className="mx-auto mt-8 flex w-full max-w-xs flex-col gap-3 md:mx-0">
+    <main
+      data-creature="0.5 0.36 0.3 0.4"
+      data-creature-sm="0.86 0.2 0.6 0.4"
+      className="relative z-10 grid gap-14 px-6 pt-32 pb-8 md:min-h-svh md:grid-cols-[1.25fr_1fr] md:gap-[6vw] md:px-[6vw] md:pt-0"
+    >
+      <div className="self-center md:pt-28">
+        <SectionTitle as="h1" size="text-[clamp(3.75rem,8.6vw,8.5rem)]">
+          Invest in the Journey
+        </SectionTitle>
+        <ScrollReveal delay={0.2}>
+          <p className="mt-8 text-xl text-bone">Support Jade Massentoff’s music and creative work.</p>
+          <ul className="mt-6 max-w-lg">
             {supportLinks.map(({ href, label }) => (
               <li key={label}>
-                <GlowButton href={href} variant="outline" className="w-full" external>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="row-link text-2xl!"
+                >
                   {label}
-                </GlowButton>
+                </a>
               </li>
             ))}
           </ul>
+        </ScrollReveal>
+      </div>
+
+      <div className="mx-auto w-full max-w-md">
+        <div className="hang-swing" style={{ "--delay": "-2s", "--drop": 16 }}>
+          <div className="hang-chains hidden md:flex" aria-hidden="true">
+            <i />
+            <i />
+          </div>
+          <div className="frame">
+            <Image
+              {...portrait}
+              alt={portrait.alt}
+              loading="eager"
+              sizes="(max-width: 767px) calc(100vw - 3rem), 448px"
+              className="h-auto w-full"
+            />
+          </div>
         </div>
-        <Image
-          {...portrait}
-          alt={portrait.alt}
-          sizes="(max-width: 767px) calc(100vw - 3rem), (max-width: 1100px) 45vw, 484px"
-          className="mx-auto h-auto w-full max-w-md rounded-2xl border border-pearl/15"
-        />
       </div>
     </main>
   );

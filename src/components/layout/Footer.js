@@ -1,46 +1,44 @@
 import Link from "next/link";
 import { navLinks } from "@/lib/links";
+import Emblem from "@/components/ui/Emblem";
 import SocialIcons from "@/components/ui/SocialIcons";
 import StreamingLinks from "@/components/ui/StreamingLinks";
 
 export default function Footer() {
   return (
-    <footer className="relative mt-20">
-      {/* Neon gradient top border */}
-      <div className="h-px w-full bg-gradient-to-r from-neon-magenta via-neon-purple to-neon-cyan" />
+    <footer
+      data-creature="0.5 0.42 0.3 0.16"
+      data-creature-sm="0.5 0.4 0.7 0.14"
+      className="relative z-10 mt-36"
+    >
+      {/* The emblem breaks the line, as on the poster */}
+      <div className="flex items-center" aria-hidden="true">
+        <span className="h-px w-5 bg-chrome/70 md:w-[6vw]" />
+        <Emblem className="mx-4 -mt-28 -mb-20 h-48 w-auto" />
+        <span className="h-px flex-1 bg-chrome/70" />
+      </div>
 
-      <div className="bg-neon-deep px-6 py-16">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 md:grid-cols-3">
-          {/* Brand */}
+      <div className="bg-linear-to-b from-transparent to-void to-30% px-6 pt-28 pb-10 md:px-[max(6vw,2rem)]">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1.2fr]">
           <div>
-            <p className="font-display text-3xl text-pearl">
-              Jade Massentoff
-            </p>
-            <p className="mt-2 font-body text-sm tracking-wide text-pearl-dim">
-              Theatrical R&B
-            </p>
+            <p className="font-signature text-7xl leading-none text-bone">Jade Massentoff</p>
+            <p className="mt-3 text-ash">Theatrical R&B</p>
           </div>
 
-          {/* Listen Now */}
           <div>
-            <h3 className="mb-4 font-body text-xs font-semibold uppercase tracking-widest text-pearl-dim">
-              Listen Now
-            </h3>
+            <h3 className="label mb-2 text-ember">Listen Now</h3>
             <StreamingLinks variant="compact" />
           </div>
 
-          {/* Connect */}
           <div>
-            <h3 className="mb-4 font-body text-xs font-semibold uppercase tracking-widest text-pearl-dim">
-              Connect
-            </h3>
+            <h3 className="label mb-2 text-ember">Connect</h3>
             <SocialIcons size="md" />
-            <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3">
+            <div className="mt-2 flex flex-wrap gap-x-6">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="font-body text-xs whitespace-nowrap uppercase tracking-widest text-pearl-dim transition-colors duration-300 hover:text-neon-magenta"
+                  className="flex min-h-11 items-center whitespace-nowrap text-chrome transition-colors duration-300 hover:text-ember"
                 >
                   {link.label}
                 </Link>
@@ -49,13 +47,9 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Copyright */}
-        <div className="mt-12 border-t border-white/5 pt-8 text-center">
-          <p className="font-body text-xs text-pearl-dim">
-            &copy; {new Date().getFullYear()} Jade Massentoff. All rights
-            reserved.
-          </p>
-        </div>
+        <p className="mt-14 pr-20 text-base text-ash">
+          &copy; {new Date().getFullYear()} Jade Massentoff. All rights reserved.
+        </p>
       </div>
     </footer>
   );

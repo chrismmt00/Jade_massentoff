@@ -1,8 +1,10 @@
-import { pinyonScript, raleway } from "@/lib/fonts";
+import { allison, antonio, cinzel, garamond } from "@/lib/fonts";
 import { images } from "@/lib/images";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { AudioProvider } from "@/components/layout/AudioProvider";
+import MotionProvider from "@/components/layout/MotionProvider";
+import Creature from "@/components/layout/Creature";
 import SiteIntro from "@/components/layout/SiteIntro";
 import MusicPlayer from "@/components/layout/MusicPlayer";
 import "./globals.css";
@@ -39,19 +41,31 @@ export const metadata = {
   },
 };
 
+// Runs before first paint so new visitors never glimpse the page ahead of the intro.
+const introScript = `try{if(sessionStorage.getItem("site-entered")!=="true")document.documentElement.classList.add("intro-pending")}catch{}`;
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body
-        className={`${pinyonScript.variable} ${raleway.variable} antialiased`}
-      >
-        <AudioProvider>
-          <SiteIntro />
-          <Header />
-          {children}
-          <Footer />
-          <MusicPlayer />
-        </AudioProvider>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+      className={`${cinzel.variable} ${antonio.variable} ${garamond.variable} ${allison.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
+      </head>
+      <body className="antialiased">
+        <MotionProvider>
+          <AudioProvider>
+            <SiteIntro />
+            <Creature />
+            <Header />
+            {children}
+            <Footer />
+            <MusicPlayer />
+          </AudioProvider>
+        </MotionProvider>
       </body>
     </html>
   );
