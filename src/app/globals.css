@@ -374,6 +374,49 @@ body {
   to { transform: scaleY(1); }
 }
 
+/* === FIRST SECTION SLIDESHOW === */
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.6s ease-in-out;
+}
+.hero-slide[data-active="true"] { opacity: 1; }
+.hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--sm);
+  /* Drifts closer while on view, then resets once it has faded out */
+  transition: transform 0s 1.6s;
+}
+.hero-slide[data-active="true"] img {
+  transform: scale(1.06);
+  transition: transform 9s linear;
+}
+.hero-tick {
+  display: flex;
+  align-items: center;
+  width: 2.25rem;
+  height: 2.75rem;
+  padding-right: 0.4rem;
+  cursor: pointer;
+}
+.hero-tick::before {
+  content: "";
+  width: 100%;
+  height: 2px;
+  background: var(--chrome);
+  opacity: 0.45;
+  transition: opacity 0.4s, background-color 0.4s, height 0.4s;
+}
+.hero-tick:hover::before { opacity: 1; }
+.hero-tick[aria-current="true"]::before { height: 3px; background: var(--ember); opacity: 1; }
+@media (min-width: 768px) {
+  .hero-slide img { object-position: var(--lg); }
+  .hero-tick { width: 2.75rem; padding-right: 0.5rem; }
+}
+
 /* === REDUCED MOTION === */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -47,6 +47,24 @@ export const images = {
     width: 1365,
     height: 1820,
   },
+  microphone: {
+    src: "/images/jade-microphone.jpg",
+    alt: "Jade Massentoff crouching with a microphone on a red and magenta set",
+    width: 1600,
+    height: 2000,
+  },
+  redStudio: {
+    src: "/images/jade-red-studio.jpg",
+    alt: "Jade Massentoff in a black cutout dress holding a microphone by its cable on a red set",
+    width: 1599,
+    height: 2000,
+  },
+  redBackdrop: {
+    src: "/images/jade-red-backdrop.jpg",
+    alt: "Jade Massentoff singing into a microphone in front of a red studio backdrop",
+    width: 1600,
+    height: 2000,
+  },
   darkAngel: {
     src: "/images/DSC00055_2200.webp",
     alt: "Jade Massentoff - dark angel wings editorial shoot",
